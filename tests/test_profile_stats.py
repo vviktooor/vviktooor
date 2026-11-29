@@ -65,11 +65,15 @@ class Render(unittest.TestCase):
         fixture = os.path.join(os.path.dirname(__file__), "fixture.json")
         with tempfile.TemporaryDirectory() as out:
             self.assertEqual(ps.main(["--fixture", fixture, "--out", out, "--today", "2026-11-21"]), 0)
-            names = sorted(os.listdir(out))
-            self.assertEqual(names, ["activity-dark.svg", "activity-light.svg",
-                                     "languages-dark.svg", "languages-light.svg"])
-            for name in names:
+            cards = ["activity-dark.svg", "activity-light.svg", "languages-dark.svg", "languages-light.svg",
+                     "project-clipCraft-dark.svg", "project-clipCraft-light.svg",
+                     "project-openMonarch-dark.svg", "project-openMonarch-light.svg"]
+            self.assertEqual(sorted(os.listdir(out)), sorted(cards + ["pl"]))
+            self.assertEqual(sorted(os.listdir(os.path.join(out, "pl"))), cards)
+            for name in cards + [f"pl/{c}" for c in cards]:
                 xml.dom.minidom.parse(os.path.join(out, name))
+            with open(os.path.join(out, "pl", "activity-dark.svg"), encoding="utf-8") as fh:
+                self.assertIn("Wszystkie kontrybucje", fh.read())
 
     def test_empty_data_renders(self):
         svg = ps.languages_svg([], ps.THEMES["dark"])
@@ -82,10 +86,80 @@ class Render(unittest.TestCase):
         fixture = os.path.join(os.path.dirname(__file__), "fixture.json")
         with tempfile.TemporaryDirectory() as out:
             ps.main(["--fixture", fixture, "--out", out, "--today", "2026-11-21"])
-            for name in os.listdir(out):
+            for name in os.listdir(out) + [f"pl/{n}" for n in os.listdir(os.path.join(out, "pl"))]:
+                if name == "pl":
+                    continue
                 with open(os.path.join(out, name), encoding="utf-8") as fh:
                     used = set(re.findall(r"#[0-9A-Fa-f]{6}", fh.read()))
                 self.assertLessEqual(used, allowed, name)
+
+
+class Polish(unittest.TestCase):
+    def test_ranges_and_dates(self):
+        self.assertEqual(ps.fmt_range((D(2026, 11, 21), D(2026, 11, 26)), "pl"), "21 lis – 26 lis 2026")
+        self.assertEqual(ps.fmt_range((D(2026, 11, 21), D(2026, 11, 26))), "Nov 21 – Nov 26, 2026")
+        self.assertEqual(ps.fmt_range((None, None), "pl"), "Brak aktywnej serii")
+
+    def test_same_keys_in_both_languages(self):
+        self.assertEqual(set(ps.TEXT["en"]), set(ps.TEXT["pl"]))
+        self.assertEqual(len(ps.TEXT["pl"]["months"]), 12)
+
+    def test_other_language_label_translated(self):
+        svg = ps.languages_svg([("Python", .8), ("Other", .2)], ps.THEMES["dark"], "pl")
+        self.assertIn(">Inne<", svg)
+
+
+class Projects(unittest.TestCase):
+    REPO = {"name": "demo", "description": "word " * 40, "stars": 3, "pushed": "2026-11-29", "language": "Python"}
+
+    def test_card_is_valid_and_description_clamped(self):
+        svg = ps.project_svg(self.REPO, ps.THEMES["light"])
+        xml.dom.minidom.parseString(svg)
+        self.assertIn("cd ~/demo", svg)
+        self.assertEqual(svg.count("…"), 1)
+        self.assertIn("updated Nov 29, 2026", svg)
+
+    def test_empty_description(self):
+        svg = ps.project_svg({**self.REPO, "description": "", "language": ""}, ps.THEMES["dark"], "pl")
+        self.assertIn("Brak opisu", svg)
+
+    def test_readme_is_source_of_projects(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = os.path.join(d, "a.md"), os.path.join(d, "b.md")
+            with open(a, "w") as fh:
+                fh.write("output/project-one-dark.svg output/project-one-light.svg output/project-two.x-dark.svg")
+            with open(b, "w") as fh:
+                fh.write("output/pl/project-one-dark.svg output/pl/project-three-light.svg")
+            self.assertEqual(ps.readme_projects([a, b, os.path.join(d, "missing.md")]), ["one", "two.x", "three"])
+
+    def test_repo_readmes_reference_same_projects(self):
+        root = os.path.join(os.path.dirname(__file__), "..")
+        en = ps.readme_projects([os.path.join(root, "README.md")])
+        pl = ps.readme_projects([os.path.join(root, "README.pl.md")])
+        self.assertTrue(en)
+        self.assertEqual(en, pl)
+
+    def test_private_and_missing_repos_skipped(self):
+        answers = {"pub": {"name": "pub", "description": None, "stargazerCount": 1, "pushedAt": "2026-11-01T00:00:00Z",
+                           "isPrivate": False, "primaryLanguage": None},
+                   "priv": {"name": "priv", "isPrivate": True}, "gone": None}
+        original = ps.graphql
+        ps.graphql = lambda token, query, variables: {"repository": answers[variables["n"]]}
+        try:
+            got = ps.fetch_projects("t", "u", ["pub", "priv", "gone"])
+        finally:
+            ps.graphql = original
+        self.assertEqual(got, [{"name": "pub", "description": "", "stars": 1, "pushed": "2026-11-01", "language": ""}])
+
+
+class Readme(unittest.TestCase):
+    def test_en_and_pl_have_same_sections(self):
+        root = os.path.join(os.path.dirname(__file__), "..")
+        heads = []
+        for name in ("README.md", "README.pl.md"):
+            with open(os.path.join(root, name), encoding="utf-8") as fh:
+                heads.append([line for line in fh if line.startswith("## ")])
+        self.assertEqual(len(heads[0]), len(heads[1]))
 
 
 class Fetch(unittest.TestCase):
