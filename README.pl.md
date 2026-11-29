@@ -7,14 +7,13 @@
 <p><a href="README.md"><img alt="English" src="https://img.shields.io/badge/English-526077?style=flat-square"></a>&nbsp;<img alt="Polski" src="https://img.shields.io/badge/Polski-20C9B0?style=flat-square"></p>
 
 **Tworzę praktyczne oprogramowanie i infrastrukturę domową, a sprzęt lubię rozbierać, żeby zobaczyć, jak startuje.**
-Narzędzia w Pythonie, aplikacje webowe, usługi self-hosted i Linux wbudowany. Obecnie prowadzę reverse engineering WD My Cloud Home i przenoszę na niego otwarty system Linux ARM64 w projekcie [openMonarch](https://github.com/vviktooor/openMonarch).
+Narzędzia w Pythonie, aplikacje webowe, usługi self-hosted i Linux wbudowany. Zajmuję się też reverse engineeringiem sprzętu i przenoszeniem na niego otwartego Linuksa, jak w projekcie [openMonarch](https://github.com/vviktooor/openMonarch).
 
 ## O mnie
 
 ```yaml
 obszary:  [python, aplikacje-webowe, self-hosting, linux-wbudowany]
-teraz:    openMonarch, otwarty Linux dla WD My Cloud Home
-nauka:    [łańcuch-rozruchu-arm64, u-boot, device-tree]
+sprzęt:   [reverse-engineering, łańcuch-rozruchu-arm64, u-boot, device-tree]
 praca:    [testy-z-dowodem, dokumentacja-po-angielsku-i-polsku, conventional-commits]
 ```
 

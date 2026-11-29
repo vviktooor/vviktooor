@@ -7,14 +7,13 @@
 <p><img alt="English" src="https://img.shields.io/badge/English-20C9B0?style=flat-square">&nbsp;<a href="README.pl.md"><img alt="Polski" src="https://img.shields.io/badge/Polski-526077?style=flat-square"></a></p>
 
 **I build practical software and home infrastructure, and I like taking hardware apart to see how it boots.**
-Python tools, web apps, self-hosted services and embedded Linux. Right now I am reverse engineering the WD My Cloud Home and bringing an open Linux ARM64 system to it in [openMonarch](https://github.com/vviktooor/openMonarch).
+Python tools, web apps, self-hosted services and embedded Linux. I also reverse engineer consumer hardware and bring open Linux to it, as in [openMonarch](https://github.com/vviktooor/openMonarch).
 
 ## About
 
 ```yaml
 focus:    [python, web-apps, self-hosting, embedded-linux]
-now:      openMonarch, open Linux for the WD My Cloud Home
-learning: [arm64-boot-chain, u-boot, device-tree]
+hardware: [reverse-engineering, arm64-boot-chain, u-boot, device-tree]
 workflow: [tests-with-evidence, docs-in-english-and-polish, conventional-commits]
 ```
 
