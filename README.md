@@ -6,15 +6,16 @@
 
 <p><img alt="English" src="https://img.shields.io/badge/English-20C9B0?style=flat-square">&nbsp;<a href="README.pl.md"><img alt="Polski" src="https://img.shields.io/badge/Polski-526077?style=flat-square"></a></p>
 
-**I build practical software and home infrastructure, and I like taking hardware apart to see how it boots.**
-Python tools, web apps, self-hosted services and embedded Linux. I also reverse engineer consumer hardware and bring open Linux to it, as in [openMonarch](https://github.com/vviktooor/openMonarch).
+**IT support for ERP systems at work, electronics, cars and my own infrastructure after hours.**
+I provide end-to-end technical support for ERP users, with a focus on Enova365 deployments and operations: data migration and conversion, SQL queries and database security. Outside work I build Python tools and web apps, run a private HomeLab network for testing and automation, code BMW vehicles (US-to-EU conversions, I-STEP software updates) and reverse engineer hardware to bring open Linux to it, as in [openMonarch](https://github.com/vviktooor/openMonarch).
 
 ## About
 
 ```yaml
-focus:    [python, web-apps, self-hosting, embedded-linux]
-hardware: [reverse-engineering, arm64-boot-chain, u-boot, device-tree]
-workflow: [tests-with-evidence, docs-in-english-and-polish, conventional-commits]
+work:     [erp-support, enova365, data-migration, sql, database-security]
+build:    [python, web-apps, homelab, network-automation]
+hardware: [bmw-coding, us-to-eu-conversion, i-step, reverse-engineering, u-boot]
+style:    [tests-with-evidence, docs-in-english-and-polish, conventional-commits]
 ```
 
 ## Featured projects
@@ -36,6 +37,7 @@ workflow: [tests-with-evidence, docs-in-english-and-polish, conventional-commits
   <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-121B2B?style=flat-square&logo=javascript&logoColor=20C9B0">
   <img alt="HTML5" src="https://img.shields.io/badge/HTML5-121B2B?style=flat-square&logo=html5&logoColor=20C9B0">
   <img alt="CSS" src="https://img.shields.io/badge/CSS-121B2B?style=flat-square&logo=css&logoColor=20C9B0">
+  <img alt="SQL Server" src="https://img.shields.io/badge/SQL_Server-121B2B?style=flat-square&logo=microsoftsqlserver&logoColor=20C9B0">
   <img alt="Linux" src="https://img.shields.io/badge/Linux-121B2B?style=flat-square&logo=linux&logoColor=20C9B0">
   <img alt="Docker" src="https://img.shields.io/badge/Docker-121B2B?style=flat-square&logo=docker&logoColor=20C9B0">
   <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub_Actions-121B2B?style=flat-square&logo=githubactions&logoColor=20C9B0">
