@@ -53,10 +53,14 @@ jobs:
 
       - name: Check outputs
         run: |
-          for f in activity-light activity-dark languages-light languages-dark snake-light snake-dark; do
-            test -s "dist/$f.svg" || { echo "Missing dist/$f.svg"; exit 1; }
+          # Każdy obraz z output/ użyty w README (EN i PL) musi istnieć, inaczej brak publikacji.
+          refs=$(grep -ohE 'output/[A-Za-z0-9._/-]+\.svg' README.md README.pl.md | sort -u)
+          test -n "$refs" || { echo "No output/ references in README"; exit 1; }
+          for ref in $refs; do
+            f="dist/${ref#output/}"
+            test -s "$f" || { echo "Missing $f"; exit 1; }
           done
-          ls -la dist
+          ls -laR dist
 
       - name: Upload preview
         uses: actions/upload-artifact@v5
