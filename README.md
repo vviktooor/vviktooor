@@ -7,12 +7,12 @@
 <p><img alt="English" src="https://img.shields.io/badge/English-20C9B0?style=flat-square">&nbsp;<a href="README.pl.md"><img alt="Polski" src="https://img.shields.io/badge/Polski-526077?style=flat-square"></a></p>
 
 **IT support for ERP systems at work, electronics, cars and my own infrastructure after hours.**
-I provide end-to-end technical support for ERP users, with a focus on Enova365 deployments and operations: data migration and conversion, SQL queries and database security. Outside work I build Python tools and web apps, run a private HomeLab network for testing and automation, code BMW vehicles (US-to-EU conversions, I-STEP software updates) and reverse engineer hardware to bring open Linux to it, as in [openMonarch](https://github.com/vviktooor/openMonarch).
+I provide end-to-end technical support for ERP users. I write SQL queries and look after database security. Outside work I build Python tools and web apps, run a private HomeLab network for testing and automation, code BMW vehicles (US-to-EU conversions, I-STEP software updates) and reverse engineer hardware to bring open Linux to it, as in [openMonarch](https://github.com/vviktooor/openMonarch).
 
 ## About
 
 ```yaml
-work:     [erp-support, enova365, data-migration, sql, database-security]
+work:     [erp-support, sql, database-security]
 build:    [python, web-apps, homelab, network-automation]
 hardware: [bmw-coding, us-to-eu-conversion, i-step, reverse-engineering, u-boot]
 style:    [tests-with-evidence, docs-in-english-and-polish, conventional-commits]

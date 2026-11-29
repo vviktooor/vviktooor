@@ -7,12 +7,12 @@
 <p><a href="README.md"><img alt="English" src="https://img.shields.io/badge/English-526077?style=flat-square"></a>&nbsp;<img alt="Polski" src="https://img.shields.io/badge/Polski-20C9B0?style=flat-square"></p>
 
 **W pracy wsparcie systemów ERP, po godzinach elektronika, samochody i własna infrastruktura.**
-Świadczę kompleksowe wsparcie techniczne dla użytkowników systemów ERP, głównie przy wdrożeniach i obsłudze Enova365: migracja i konwersja danych, zapytania SQL i bezpieczeństwo baz danych. Poza pracą tworzę narzędzia w Pythonie i aplikacje webowe, rozwijam prywatną sieć HomeLab do testów i automatyzacji, koduję samochody BMW (konwersje z rynku amerykańskiego na europejski, aktualizacje oprogramowania I-STEP) i prowadzę reverse engineering sprzętu, żeby uruchomić na nim otwartego Linuksa, jak w projekcie [openMonarch](https://github.com/vviktooor/openMonarch).
+Świadczę kompleksowe wsparcie techniczne dla użytkowników systemów ERP. Tworzę zapytania SQL i dbam o bezpieczeństwo baz danych. Poza pracą tworzę narzędzia w Pythonie i aplikacje webowe, rozwijam prywatną sieć HomeLab do testów i automatyzacji, koduję samochody BMW (konwersje z rynku amerykańskiego na europejski, aktualizacje oprogramowania I-STEP) i prowadzę reverse engineering sprzętu, żeby uruchomić na nim otwartego Linuksa, jak w projekcie [openMonarch](https://github.com/vviktooor/openMonarch).
 
 ## O mnie
 
 ```yaml
-praca:    [wsparcie-erp, enova365, migracja-danych, sql, bezpieczeństwo-baz-danych]
+praca:    [wsparcie-erp, sql, bezpieczeństwo-baz-danych]
 tworzę:   [python, aplikacje-webowe, homelab, automatyzacja-sieci]
 sprzęt:   [kodowanie-bmw, konwersje-usa-eu, i-step, reverse-engineering, u-boot]
 styl:     [testy-z-dowodem, dokumentacja-po-angielsku-i-polsku, conventional-commits]
