@@ -1,3 +1,11 @@
 __pycache__/
 *.pyc
 dist/
+
+# Claude and work files stay local (WR standard)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+WORKLOG.md
+reports/
+.env
